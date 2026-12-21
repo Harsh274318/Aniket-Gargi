@@ -1,0 +1,43 @@
+import { C } from '../config';
+import { weddingDay, weddingTime } from '../lib/format';
+
+export default function Venue() {
+  return (
+    <section className="sec venue">
+      <div className="in">
+        <p className="eyebrow rv">Where hearts unite</p>
+        <p className="h2 rv">The Venues</p>
+        <div className="vg">
+          {C.venues.map((v, i) => {
+            const rows = [
+              ['🪔', 'Celebrations', v.a],
+              ['📍', 'Address', v.q],
+              ['📅', 'Date', weddingDay()],
+              ['🕓', 'Time', weddingTime()],
+            ];
+            const href = v.u || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.q);
+            return (
+              <div className="card vc rv pop" style={{ '--d': `${i * 0.12}s` }} key={v.n}>
+                {(v.imgs || []).map((u, k) => (
+                  <img className="vp" src={u} alt={v.n} key={u} style={k ? { borderRadius: 0 } : undefined} />
+                ))}
+                <div className="b">
+                  <p className="jn">Join us at</p>
+                  <h3>{v.n}</h3>
+                  <div className="orn">❖</div>
+                  {rows.map(([icon, label, text]) => (
+                    <div className="vr" key={label}>
+                      <span className="vi">{icon}</span>
+                      <span><small>{label}</small>{text}</span>
+                    </div>
+                  ))}
+                  <a className="btn" href={href} target="_blank" rel="noopener noreferrer">Get Directions</a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
