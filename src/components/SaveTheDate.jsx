@@ -1,3 +1,4 @@
+import React from "react"
 import { useEffect, useRef, useState } from 'react';
 import rosette from '../assets/img/rosette.webp';
 import { C } from '../config';

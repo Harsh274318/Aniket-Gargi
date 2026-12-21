@@ -1,3 +1,4 @@
+import React from "react"
 import { useEffect, useRef } from 'react';
 
 /** Thin gold scroll-progress bar at the top of the page */

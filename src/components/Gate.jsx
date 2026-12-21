@@ -1,3 +1,4 @@
+import React from "react"
 import gateBg from '../assets/img/gate-bg.webp';
 import doorLeft from '../assets/img/gate-door-left.webp';
 import doorRight from '../assets/img/gate-door-right.webp';

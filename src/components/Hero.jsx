@@ -1,3 +1,4 @@
+import React from "react"
 import { useEffect, useRef } from 'react';
 import ganesh from '../assets/img/ganesh.webp';
 import palace from '../assets/img/palace.webp';

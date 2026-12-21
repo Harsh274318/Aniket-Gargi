@@ -1,3 +1,4 @@
+import React from "react"
 import { C } from '../config';
 import { weddingDay, weddingTime } from '../lib/format';
 
@@ -10,10 +11,10 @@ export default function Venue() {
         <div className="vg">
           {C.venues.map((v, i) => {
             const rows = [
-              ['🪔', 'Celebrations', v.a],
-              ['📍', 'Address', v.q],
-              ['📅', 'Date', weddingDay()],
-              ['🕓', 'Time', weddingTime()],
+              [<img src="https://res.cloudinary.com/df0nrs9wa/image/upload/v1797823559/cel.png" alt="cel" />, 'Celebrations', v.a],
+              [<img src="https://res.cloudinary.com/df0nrs9wa/image/upload/v1797823559/loc.png" alt="loc" />, 'Address', v.q],
+              [<img src="https://res.cloudinary.com/df0nrs9wa/image/upload/v1797823558/pngwing.com.png" alt="date" />, 'Date', weddingDay()],
+              [<img src="https://res.cloudinary.com/df0nrs9wa/image/upload/v1797823559/clo.png" alt="time" />, 'Time', weddingTime()],
             ];
             const href = v.u || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.q);
             return (

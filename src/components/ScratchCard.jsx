@@ -1,3 +1,4 @@
+import React from "react"
 import { useEffect, useRef } from 'react';
 import { C, nm } from '../config';
 import { fmt } from '../lib/format';

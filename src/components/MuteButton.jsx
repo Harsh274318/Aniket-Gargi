@@ -1,3 +1,4 @@
+import React from "react"
 import { useEffect, useRef, useState } from 'react';
 
 const NOTES = [392, 440, 523.25, 587.33, 659.25, 587.33, 523.25, 440];

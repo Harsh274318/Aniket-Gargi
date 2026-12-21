@@ -1,3 +1,4 @@
+import React from "react"
 /** Falling petals + sparkles (start after the gate opens) and the petal "burst" used for celebrations. */
 export default function Petals({ started, bursts }) {
   return (
