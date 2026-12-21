@@ -20,11 +20,11 @@ export default function Venue() {
             return (
               <div className="card vc rv pop" style={{ '--d': `${i * 0.12}s` }} key={v.n}>
                 {(v.imgs || []).map((u, k) => (
-                  <img className="vp" src={u} alt={v.n} key={u} style={k ? { borderRadius: 0 } : undefined} />
+                  <img className="vp" src='https://res.cloudinary.com/df0nrs9wa/image/upload/v1797838643/gallery-6-venue.jpg' alt={v.n} key={u} style={k ? { borderRadius: 0 } : undefined} />
                 ))}
                 <div className="b">
                   <p className="jn">Join us at</p>
-                  <h3>{v.n}</h3>
+                  <h3>Vrindavan Greens</h3>
                   <div className="orn">❖</div>
                   {rows.map(([icon, label, text]) => (
                     <div className="vr" key={label}>

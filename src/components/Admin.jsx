@@ -33,6 +33,7 @@ export default function Admin() {
     } catch (e) {
       setData(null);
       setKey('');
+      
       setError(e.message);
     }
   };
