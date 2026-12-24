@@ -51,7 +51,7 @@ export const C = {
   whats: "+91 9891979338",
   phone: "+91 8527846739", // used for the Call + WhatsApp buttons: replace with your real number
   quote: "Do dil ek jaan, ab shuru hoga naya safar.",
-  hashtag: "#AniketWedsGargi",
+  hashtag: "#GargiकामिलAn",
   groomAbout: "",
   groomIG: "",
   brideAbout: "",
@@ -63,19 +63,19 @@ export const C = {
     {
       n: "Haldi",
       img: "https://res.cloudinary.com/df0nrs9wa/image/upload/v1797777496/haldi.png",
-      d: "2027-02-01T11:00:00+05:30",
-      loc: "Vrindavan Greens",
+      d: "2027-02-01T10:00:00+05:30",
+      loc: "At Our Residence",
     },
     {
       n: "Mehendi",
       img: "https://res.cloudinary.com/df0nrs9wa/image/upload/v1797778382/mehndi.png",
-      d: "2027-02-01T19:00:00+05:30",
-      loc: "Vrindavan Greens",
+      d: "2027-02-01T18:00:00+05:30",
+      loc: "At Our Residence",
     },
     {
       n: "Wedding",
       img: "https://res.cloudinary.com/df0nrs9wa/image/upload/v1797778741/wedding2.png",
-      d: "2027-02-02T16:00:00+05:30",
+      d: "2027-02-02T00:00:00+05:30",
       loc: "Vrindavan Greens",
       sched: [
         ["Ghurchari", "4:00 PM"],
@@ -88,7 +88,7 @@ export const C = {
   venues: [
     {
       n: "Vrindavan Greens",
-      a: "Haldi · Mehendi · Wedding",
+      a: "Wedding",
       q: "Vrindavan Greens",
       u: "https://share.google/BDX4xHIOcSrpVwP8o",
       imgs: [g6],
@@ -133,5 +133,12 @@ export const C = {
   ],
 };
 /* ================================================================== */
-
+export const DEV = {
+  name: 'Harsh Vardhan Pal',
+  role: 'Full Stack (MERN) Developer',
+  phone: '+91 8851613668',
+  email: 'hp77335@gmail.com',
+  whatsapp: '918851613668',   // country code ke saath, bina + ke
+// site: 'https://yourportfolio.com',   // nahi hai to hata dijiye
+};
 export const nm = `${C.groom} & ${C.bride}`;

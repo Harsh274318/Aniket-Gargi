@@ -14,6 +14,7 @@ import Rsvp from './components/Rsvp';
 import Wishes from './components/Wishes';
 import Contact from './components/Contact';
 import Finale from './components/Finale';
+import SandPuff from './components/SandPuff';
 import { nm } from './config';
 
 export default function App() {
@@ -83,6 +84,7 @@ export default function App() {
       <Gate phase={phase} onOpen={openGate} />
       <Petals started={petals} bursts={bursts} />
       <MuteButton />
+      <SandPuff />
       <main>
         <Hero />
         <SaveTheDate />

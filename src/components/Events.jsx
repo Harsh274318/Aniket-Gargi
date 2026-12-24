@@ -36,7 +36,7 @@ export default function Events() {
         <img src={mandala} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
       </div>
       <div className="in">
-        <p className="eyebrow rv">{days} days of celebration</p>
+        <p className="eyebrow rv">3 days of celebration</p>
         <p className="h2 rv">The Royal Festivities</p>
         <div className="etl" ref={track}>
           <div className="eln"><i ref={line} /></div>
@@ -63,8 +63,9 @@ export default function Events() {
                           <h3>{e.n}</h3>
                           {e.note && <p className="enote">{e.note}</p>}
                           <div className="orn">❖</div>
-                          <p>{dt}</p>
-                          <p>{tm}</p>
+                          {e.n=="Wedding"?<p>{`${dt} 2027`}</p>:
+                          <><p>{dt}</p>
+                          <p>{tm}</p></>}
                           <p><em>{e.loc}</em></p>
                           {e.dress && <span className="dcs">DRESS CODE · {e.dress.toUpperCase()}</span>}
                           {e.sched && (

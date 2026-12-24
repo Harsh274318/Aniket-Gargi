@@ -1502,8 +1502,9 @@ body.revealed .mute {
   margin-top: 2rem;
 }
 .ht {
-  font: 400 0.9rem var(--sans);
-  letter-spacing: 0.25em;
+  /* font: 400 0.9rem var(--sans); */
+  letter-spacing: 0.11em;
+  font: italic 0.95rem var(--serif);
   color: var(--gold2);
   text-align: center;
   margin-top: 0.5rem;
@@ -2826,4 +2827,94 @@ footer svg {
 }
 .wl-err:empty {
   display: none;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle, #fff1c4 0.7px, transparent 1px) 0 0 / 7px 5px,
+    radial-gradient(circle, #b8812c 0.6px, transparent 0.9px) 3px 2px / 5px 4px,
+    radial-gradient(circle, #ebc36b 0.8px, transparent 1.1px) 1px 3px / 4px 5px,
+    linear-gradient(#ebc36b, #d9a441 55%, #c99236);
+  /* mask se jami hui ret ki shape banti hai */
+  --cap:
+    radial-gradient(ellipse 16px 9px at 10% 0, #000 68%, transparent 72%),
+    radial-gradient(ellipse 26px 10px at 31% 0, #000 68%, transparent 72%),
+    radial-gradient(ellipse 15px 7px at 52% 0, #000 68%, transparent 72%),
+    radial-gradient(ellipse 24px 9px at 71% 0, #000 68%, transparent 72%),
+    radial-gradient(ellipse 14px 8px at 91% 0, #000 68%, transparent 72%),
+    linear-gradient(#000 55%, transparent) 0 0 / 100% 4px no-repeat;
+  -webkit-mask-image: var(--cap);
+  mask: var(--cap);
+  opacity: 0.95;
+}
+.sandpuff {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+.desert {
+  position: relative;
+  /* --dune: clamp(56px, 10vw, 120px);
+  padding-bottom: var(--dune); */
+}
+.desert-sand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* ======================================== */
+/* =================dev==================== */
+.dev {
+  margin-top: 2.4rem;
+  text-align: center;
+}
+.dev .dn {
+  font:
+    400 clamp(2rem, 7vw, 2.6rem) "Great Vibes",
+    cursive;
+  color: var(--red);
+  line-height: 1.2;
+  margin-top: 0.2rem;
+}
+.dev .dr {
+  font: italic 400 1rem var(--serif);
+  color: var(--gold2);
+}
+.dev .dc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.8rem;
+}
+.dev .dc a {
+  font: 500 0.95rem var(--sans);
+  color: var(--gold2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.dev .dc a:hover {
+  border-bottom-color: currentColor;
+}
+.dev .dp {
+  font: italic 400 0.95rem var(--serif);
+  color: var(--gold2);
+  margin-top: 1rem;
+}
+.dev .dp a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
