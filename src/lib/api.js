@@ -29,3 +29,7 @@ export const sendWish = (body) => request('/wishes', { method: 'POST', body: JSO
 const adminHeaders = (key) => ({ 'x-admin-key': key });
 export const adminGetRsvps = (key) => request('/rsvps', { headers: adminHeaders(key) });
 export const adminDeleteWish = (key, id) => request('/wishes/' + id, { method: 'DELETE', headers: adminHeaders(key) });
+
+/* developer switch */
+export const getStatus = () => request('/status');
+export const devSetStatus = (key, enabled) => request('/status', { method: 'PUT', headers: adminHeaders(key), body: JSON.stringify({ enabled }) });
