@@ -13,6 +13,7 @@
 .adm table{width:100%;border-collapse:collapse;font-size:.95rem}
 .adm th{text-align:left;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#b16f23;padding:.4rem .6rem}
 .adm td{padding:.55rem .6rem;border-top:1px solid rgba(222,166,69,.35);vertical-align:top}
+
 .adm-empty{color:#8a5a12;text-align:center;padding:1rem}
 .adm-wish{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid rgba(222,166,69,.35)}
 .adm-wish:first-child{border-top:0}

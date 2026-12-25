@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { adminDeleteRsvp, adminDeleteWish, adminGetRsvps, adminLogin, getWishes } from '../lib/api';
 import './admin.css';
 
@@ -125,18 +125,24 @@ export default function Admin() {
       <div className="adm-card adm-scroll">
         <table>
           <thead>
-            <tr><th>Name</th><th>Attending</th><th>Guests</th><th>Message</th><th>When</th><th></th></tr>
+            <tr><th>Name</th><th>Attending</th><th>Guests</th><th>When</th><th>button</th></tr>
           </thead>
           <tbody>
             {items.map((r) => (
-              <tr key={r._id}>
-                <td>{r.name}</td>
-                <td>{r.attending === 'yes' ? 'Yes' : 'No'}</td>
-                <td>{r.guests}</td>
-                <td>{r.message}</td>
-                <td>{new Date(r.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</td>
-                <td><button onClick={() => removeRsvp(r._id)}>Delete</button></td>
-              </tr>
+              <Fragment key={r._id}>
+                <tr>
+                  <td>{r.name}</td>
+                  <td>{r.attending === 'yes' ? 'Yes' : 'No'}</td>
+                  <td>{r.guests}</td>
+                  <td >{new Date(r.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</td>
+                  <td colSpan="5"><button onClick={() => removeRsvp(r._id)}>Delete</button></td>
+                </tr>
+                {r.message && (
+                  <tr>
+                    <td>Message:-</td><td colSpan="5" style={{ fontStyle: 'italic', color: '#906423', paddingTop: 0 }}>{r.message}</td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
             {!items.length && (
               <tr><td colSpan="6" className="adm-empty">No responses yet.</td></tr>
