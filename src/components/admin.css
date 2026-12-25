@@ -1,122 +1,23 @@
-.adm {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1rem 4rem;
-  font-family: "Jost", system-ui, sans-serif;
-  color: #39150f;
-  background: #fbf1e4;
-  min-height: 100vh;
-}
-.adm h1 {
-  font:
-    400 2.4rem "Great Vibes",
-    cursive;
-  color: #9e141e;
-  margin: 1.5rem 0 0.8rem;
-}
-.adm-card {
-  background: #fff9eb;
-  border: 1px solid rgba(222, 166, 69, 0.7);
-  border-radius: 16px;
-  padding: 1rem 1.2rem;
-}
-.adm-login {
-  max-width: 360px;
-  margin: 20vh auto 0;
-  display: grid;
-  gap: 0.8rem;
-  text-align: center;
-}
-.adm input {
-  font: inherit;
-  padding: 0.7rem 0.9rem;
-  border-radius: 10px;
-  border: 1px solid rgba(222, 166, 69, 0.8);
-  background: #fff;
-}
-.adm button {
-  font:
-    600 0.8rem "Jost",
-    sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border: 0;
-  border-radius: 99px;
-  padding: 0.7rem 1.4rem;
-  color: #fff;
-  background: linear-gradient(135deg, #9e141e, #7a0e16);
-  cursor: pointer;
-}
-.adm-err {
-  color: #9e141e;
-}
-.adm-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 0.8rem;
-  margin-bottom: 1rem;
-}
-.adm-stats div {
-  background: #fff9eb;
-  border: 1px solid rgba(222, 166, 69, 0.7);
-  border-radius: 14px;
-  padding: 0.9rem;
-  text-align: center;
-}
-.adm-stats b {
-  display: block;
-  font:
-    700 2rem "Marcellus",
-    serif;
-  color: #9e141e;
-}
-.adm-stats span {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #b16f23;
-}
-.adm-scroll {
-  overflow-x: auto;
-}
-.adm table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-.adm th {
-  text-align: left;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #b16f23;
-  padding: 0.4rem 0.6rem;
-}
-.adm td {
-  padding: 0.55rem 0.6rem;
-  border-top: 1px solid rgba(222, 166, 69, 0.35);
-  vertical-align: top;
-}
-.adm-empty {
-  color: #8a5a12;
-  text-align: center;
-  padding: 1rem;
-}
-.adm-wish {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 0.7rem 0;
-  border-top: 1px solid rgba(222, 166, 69, 0.35);
-}
-.adm-wish:first-child {
-  border-top: 0;
-}
-.adm-wish p {
-  margin: 0.2rem 0 0;
-}
-.adm-wish button {
-  padding: 0.45rem 0.9rem;
-  font-size: 0.68rem;
-}
+.adm{max-width:900px;margin:0 auto;padding:2rem 1rem 4rem;font-family:'Jost',system-ui,sans-serif;color:#39150f;background:#fbf1e4;min-height:100vh}
+.adm h1{font:400 2.4rem 'Great Vibes',cursive;color:#9e141e;margin:1.5rem 0 .8rem}
+.adm-card{background:#fff9eb;border:1px solid rgba(222,166,69,.7);border-radius:16px;padding:1rem 1.2rem}
+.adm-login{max-width:360px;margin:20vh auto 0;display:grid;gap:.8rem;text-align:center}
+.adm input{font:inherit;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(222,166,69,.8);background:#fff}
+.adm button{font:600 .8rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;border-radius:99px;padding:.7rem 1.4rem;color:#fff;background:linear-gradient(135deg,#9e141e,#7a0e16);cursor:pointer}
+.adm-err{color:#9e141e}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-bottom:1rem}
+.adm-stats div{background:#fff9eb;border:1px solid rgba(222,166,69,.7);border-radius:14px;padding:.9rem;text-align:center}
+.adm-stats b{display:block;font:700 2rem 'Marcellus',serif;color:#9e141e}
+.adm-stats span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#b16f23}
+.adm-scroll{overflow-x:auto}
+.adm table{width:100%;border-collapse:collapse;font-size:.95rem}
+.adm th{text-align:left;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#b16f23;padding:.4rem .6rem}
+.adm td{padding:.55rem .6rem;border-top:1px solid rgba(222,166,69,.35);vertical-align:top}
+.adm-empty{color:#8a5a12;text-align:center;padding:1rem}
+.adm-wish{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid rgba(222,166,69,.35)}
+.adm-wish:first-child{border-top:0}
+.adm-wish p{margin:.2rem 0 0}
+.adm-wish button{padding:.45rem .9rem;font-size:.68rem}
+
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.adm-top button{padding:.5rem 1.1rem;font-size:.72rem}

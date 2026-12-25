@@ -111,7 +111,10 @@ export default function Admin() {
   const { summary, items } = data;
   return (
     <div className="adm">
-      <h1>RSVPs</h1>
+      <div className="adm-top">
+        <h1>RSVPs</h1>
+        <button type="button" onClick={forget}>Logout</button>
+      </div>
       <div className="adm-stats">
         <div><b>{summary.responses}</b><span>Responses</span></div>
         <div><b>{summary.attending}</b><span>Attending</span></div>
