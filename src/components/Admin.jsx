@@ -1,9 +1,8 @@
-import React from 'react';
 import { useEffect, useState } from 'react';
-import { adminDeleteWish, adminGetRsvps, getWishes } from '../lib/api';
+import { adminDeleteRsvp, adminDeleteWish, adminGetRsvps, adminLogin, getWishes } from '../lib/api';
 import './admin.css';
 
-const KEY = 'wedding-admin-key';
+const KEY = 'wedding-admin-token'; // short-lived login token, not the real key
 const readKey = () => {
   try {
     return sessionStorage.getItem(KEY) || '';
@@ -19,27 +18,50 @@ export default function Admin() {
   const [data, setData] = useState(null);
   const [wishes, setWishes] = useState([]);
   const [error, setError] = useState('');
-  const load = async (k) => {
+
+  const forget = () => {
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch {
+      /* storage blocked */
+    }
+    setData(null);
+    setKey('');
+  };
+
+  /** token: a saved login token */
+  const load = async (token) => {
     setError('');
     try {
-      setData(await adminGetRsvps(k));
+      setData(await adminGetRsvps(token));
       setWishes((await getWishes()).items);
+      setKey(token);
+    } catch (e) {
+      forget();
+      setError(e.message);
+    }
+  };
+
+  /** typed key -> token (the key is used once and thrown away) */
+  const login = async (typedKey) => {
+    setError('');
+    try {
+      const { token } = await adminLogin(typedKey);
       try {
-        sessionStorage.setItem(KEY, k);
+        sessionStorage.setItem(KEY, token);
       } catch {
         /* storage blocked */
       }
-      setKey(k);
+      await load(token);
     } catch (e) {
-      setData(null);
-      setKey('');
-      
+      forget();
       setError(e.message);
     }
   };
 
   useEffect(() => {
     document.title = 'Admin · Aniket & Gargi';
+    document.body.classList.remove('locked'); // the invitation's "locked" class would hide the page and block scrolling
     if (key) load(key);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -51,6 +73,18 @@ export default function Admin() {
       setWishes((w) => w.filter((x) => x.id !== id));
     } catch (e) {
       setError(e.message);
+      if (/expired|log in/i.test(e.message)) forget();
+    }
+  };
+
+  const removeRsvp = async (id) => {
+    if (!window.confirm('Delete this RSVP?')) return;
+    try {
+      await adminDeleteRsvp(key, id);
+      setData(await adminGetRsvps(key)); // reload so the totals update too
+    } catch (e) {
+      setError(e.message);
+      if (/expired|log in/i.test(e.message)) forget();
     }
   };
 
@@ -61,7 +95,8 @@ export default function Admin() {
           className="adm-card adm-login"
           onSubmit={(e) => {
             e.preventDefault();
-            load(input.trim());
+            login(input.trim());
+            setInput('');
           }}
         >
           <h1>Admin</h1>
@@ -87,7 +122,7 @@ export default function Admin() {
       <div className="adm-card adm-scroll">
         <table>
           <thead>
-            <tr><th>Name</th><th>Attending</th><th>Guests</th><th>Message</th><th>When</th></tr>
+            <tr><th>Name</th><th>Attending</th><th>Guests</th><th>Message</th><th>When</th><th></th></tr>
           </thead>
           <tbody>
             {items.map((r) => (
@@ -97,10 +132,11 @@ export default function Admin() {
                 <td>{r.guests}</td>
                 <td>{r.message}</td>
                 <td>{new Date(r.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</td>
+                <td><button onClick={() => removeRsvp(r._id)}>Delete</button></td>
               </tr>
             ))}
             {!items.length && (
-              <tr><td colSpan="5" className="adm-empty">No responses yet.</td></tr>
+              <tr><td colSpan="6" className="adm-empty">No responses yet.</td></tr>
             )}
           </tbody>
         </table>

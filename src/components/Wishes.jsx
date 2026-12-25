@@ -1,7 +1,7 @@
-import React from "react"
 import { useEffect, useState } from 'react';
 import { C } from '../config';
 import { getWishes, sendWish } from '../lib/api';
+import { suggestWish } from '../lib/wishSuggestions';
 
 export default function Wishes() {
   const [wishes, setWishes] = useState([]); // guests' wishes from the database, newest first
@@ -15,11 +15,13 @@ export default function Wishes() {
     let alive = true;
     getWishes()
       .then((d) => alive && setWishes(d.items))
-      .catch(() => {}); // if the server is unreachable we still show the sample wishes
+      .catch(() => { }); // if the server is unreachable we still show the sample wishes
     return () => {
       alive = false;
     };
   }, []);
+
+  const suggest = () => setMessage((m) => suggestWish(m));
 
   const submit = async () => {
     const n = name.trim();
@@ -48,6 +50,9 @@ export default function Wishes() {
         <div className="fm" style={{ marginTop: '1.2rem' }}>
           <input placeholder="Your name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
           <textarea rows={3} placeholder="Leave a wish for the couple" maxLength={300} value={message} onChange={(e) => setMessage(e.target.value)} />
+          <button className="btn" type="button" style={{ justifyContent: 'center', background: 'transparent', color: 'var(--red)', border: '1px solid var(--gold)' }} onClick={suggest}>
+            ✨ Suggest a wish ✨
+          </button>
           <button className="btn gl" type="button" style={{ justifyContent: 'center' }} disabled={sending} onClick={submit}>
             {sending ? 'Sending…' : 'Leave a Wish'}
           </button>

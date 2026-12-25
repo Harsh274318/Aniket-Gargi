@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { devSetStatus, getStatus } from '../lib/api';
+import { devLogin, devSetStatus, getStatus } from '../lib/api';
 
 const box = { minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#fdf3e3', fontFamily: 'system-ui,sans-serif', padding: 24 };
 const card = { background: '#fff', border: '1px solid #e6c98a', borderRadius: 16, padding: 28, width: 'min(380px,100%)', textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,.08)' };
 const inp = { width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 10, border: '1px solid #d9b873', fontSize: 16, marginBottom: 12 };
-const btn = (bg) => ({ width: '100%', padding: '12px 14px', border: 0, borderRadius: 10, background: bg, color: '#fff', fontSize: 16, fontWeight: 600, cursor: 'pointer' });
+const btn = (bg) => ({ width: '200px', height: "200px", padding: '12px 14px', border: 0, borderRadius: 10, background: bg, color: '#fff', fontSize: 16, fontWeight: 600, cursor: 'pointer' });
 
 /** Private page at /dev: password-protected on/off switch for the whole website. */
 export default function Dev() {
@@ -19,11 +19,11 @@ export default function Dev() {
     setBusy(true);
     setError('');
     try {
-      const k = input.trim();
+      const { token } = await devLogin(input.trim());
       const s = await getStatus();
-      await devSetStatus(k, s.enabled); // re-saves the current value: only succeeds with the right key
       setEnabled(s.enabled);
-      setKey(k);
+      setKey(token); // short-lived token, kept in memory only
+      setInput('');
     } catch (err) {
       setError(err.message);
     }
@@ -38,6 +38,7 @@ export default function Dev() {
       setEnabled(r.enabled);
     } catch (err) {
       setError(err.message);
+      if (/expired|log in/i.test(err.message)) setKey(''); // token ran out: ask for the key again
     }
     setBusy(false);
   };

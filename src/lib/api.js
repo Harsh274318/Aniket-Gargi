@@ -25,11 +25,14 @@ export const sendRsvp = (body) => request('/rsvps', { method: 'POST', body: JSON
 export const getWishes = () => request('/wishes');
 export const sendWish = (body) => request('/wishes', { method: 'POST', body: JSON.stringify(body) });
 
-/* admin */
-const adminHeaders = (key) => ({ 'x-admin-key': key });
-export const adminGetRsvps = (key) => request('/rsvps', { headers: adminHeaders(key) });
-export const adminDeleteWish = (key, id) => request('/wishes/' + id, { method: 'DELETE', headers: adminHeaders(key) });
+/* admin: log in with the key once, then use the short-lived token (the key itself is never stored) */
+const bearer = (token) => ({ Authorization: 'Bearer ' + token });
+export const adminLogin = (key) => request('/auth/admin/login', { method: 'POST', body: JSON.stringify({ key }) });
+export const adminGetRsvps = (token) => request('/rsvps', { headers: bearer(token) });
+export const adminDeleteWish = (token, id) => request('/wishes/' + id, { method: 'DELETE', headers: bearer(token) });
+export const adminDeleteRsvp = (token, id) => request('/rsvps/' + id, { method: 'DELETE', headers: bearer(token) });
 
-/* developer switch */
+/* developer switch (separate DEV_KEY, separate token) */
 export const getStatus = () => request('/status');
-export const devSetStatus = (key, enabled) => request('/status', { method: 'PUT', headers: adminHeaders(key), body: JSON.stringify({ enabled }) });
+export const devLogin = (key) => request('/auth/dev/login', { method: 'POST', body: JSON.stringify({ key }) });
+export const devSetStatus = (token, enabled) => request('/status', { method: 'PUT', headers: bearer(token), body: JSON.stringify({ enabled }) });
