@@ -5,6 +5,7 @@ const box = { minHeight: '100vh', display: 'grid', placeItems: 'center', backgro
 const card = { background: '#fff', border: '1px solid #e6c98a', borderRadius: 16, padding: 28, width: 'min(380px,100%)', textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,.08)' };
 const inp = { width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 10, border: '1px solid #d9b873', fontSize: 16, marginBottom: 12 };
 const btn = (bg) => ({ width: '200px', height: "200px", padding: '12px 14px', border: 0, borderRadius: "50%", background: bg, color: '#fff', fontSize: 16, fontWeight: 600, cursor: 'pointer' });
+const btn2 = (bg) => ({ width: '100%', padding: '12px 14px', border: 0, borderRadius: 10, background: bg, color: '#fff', fontSize: 16, fontWeight: 600, cursor: 'pointer' });
 
 /** Private page at /dev: password-protected on/off switch for the whole website. */
 export default function Dev() {
@@ -50,7 +51,7 @@ export default function Dev() {
         {!key ? (
           <form onSubmit={login}>
             <input style={inp} type="password" placeholder="Developer password" value={input} onChange={(e) => setInput(e.target.value)} autoFocus />
-            <button style={btn('#7a1f2b')} disabled={busy || !input.trim()}>{busy ? 'Checking…' : 'Unlock'}</button>
+            <button style={btn2('#7a1f2b')} disabled={busy || !input.trim()}>{busy ? 'Checking…' : 'Unlock'}</button>
           </form>
         ) : (
           <>
